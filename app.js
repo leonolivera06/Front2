@@ -11,7 +11,7 @@ const qtyInput = document.getElementById("qty");
 const pendingEl = document.getElementById("pending");
 const boughtEl = document.getElementById("bought");
 
-frontVersionEl.textContent = "v1.0.0";
+frontVersionEl.textContent = "v1.0.1";
 
 async function fetchJson(path, options) {
   const res = await fetch(`${API_BASE}${path}`, {
