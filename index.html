@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickCart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>QuickCart</h1>
+
+    <section class="card">
+      <h2>Novo item</h2>
+      <form id="form">
+        <input id="name" placeholder="Ex: Arroz" required />
+        <input id="qty" type="number" min="1" value="1" />
+        <button type="submit">Adicionar</button>
+      </form>
+      <p id="msg"></p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Pendentes</h2>
+        <ul id="pending"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Histórico</h2>
+        <ul id="bought"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Front version: <span id="frontVersion"></span></small><br/>
+      <small>Back status: <span id="backStatus"></span></small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
