@@ -11,7 +11,8 @@ const qtyInput = document.getElementById("qty");
 const pendingEl = document.getElementById("pending");
 const boughtEl = document.getElementById("bought");
 
-frontVersionEl.textContent = "v1.0.1";
+// Atualizei a versão do front para refletir a tag v1.1.0 que você vai criar
+frontVersionEl.textContent = "v1.1.0"; 
 
 async function fetchJson(path, options) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -86,5 +87,26 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
+// --- NOVO CÓDIGO DA PARTE 2: Chamada da rota /v1 exigida ---
+async function chamarAPI() {
+  try {
+    // Para tirar o Print 2 do front-end consumindo o Docker local,
+    // comente a linha abaixo e use um fetch para a URL do seu back-end no Codespaces.
+    // Exemplo: const resposta = await fetch("https://SEU-CODESPACE-5000.app.github.dev/v1");
+    
+    const resposta = await fetch(`${API_BASE}/v1`);
+    const dados = await resposta.json();
+    
+    const respostaEl = document.getElementById("resposta");
+    if (respostaEl) {
+      respostaEl.textContent = `${dados.message} chamada em ${dados.chamada_em}`;
+    }
+  } catch (err) {
+    console.error("Erro ao chamar a rota /v1 do professor:", err);
+  }
+}
+// -----------------------------------------------------------
+
 loadHealth();
 refresh();
+chamarAPI(); // Inicia a chamada da Parte 2 assim que o app carrega
